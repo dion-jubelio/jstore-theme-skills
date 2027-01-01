@@ -4,6 +4,7 @@
 // Membuka server lokal di <port> (default 4341) dan preview tema di <port>+1. Hanya membaca tema. Hentikan dengan Ctrl+C.
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { execSync, spawn } from 'node:child_process';
 
@@ -13,7 +14,17 @@ if (!themeDir || !fs.existsSync(path.join(themeDir, 'jstore-theme.json')) || !/^
   console.error('Pakai: node platform-preview.mjs <theme-dir> [port] [path-paket-store-cli]');
   process.exit(2);
 }
-const pkg = given ?? path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), '@jubelio', 'store-cli');
+// Mencari paket CLI dari perintah jstore di PATH (npm, Bun), lalu folder global Bun dan npm.
+function findCli() {
+  const ok = (p) => fs.existsSync(path.join(p, 'dist', 'jstore.js'));
+  for (const d of (process.env.PATH ?? '').split(path.delimiter)) {
+    try { const p = path.resolve(fs.realpathSync(path.join(d, 'jstore')), '..', '..'); if (ok(p)) return p; } catch { /* tidak ada di folder ini */ }
+  }
+  const bun = path.join(process.env.BUN_INSTALL ?? path.join(os.homedir(), '.bun'), 'install', 'global', 'node_modules', '@jubelio', 'store-cli');
+  if (ok(bun)) return bun;
+  try { return path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), '@jubelio', 'store-cli'); } catch { return bun; }
+}
+const pkg = given ?? findCli();
 const cli = path.join(pkg, 'dist', 'jstore.js');
 if (!fs.existsSync(cli)) {
   console.error(`CLI tidak ditemukan di ${cli}. Berikan path paket @jubelio/store-cli sebagai argumen ketiga.`);

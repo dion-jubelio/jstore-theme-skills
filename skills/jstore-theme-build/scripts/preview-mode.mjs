@@ -13,7 +13,17 @@ if (!MODES[mode] || !themeDir || !fs.existsSync(path.join(themeDir, 'jstore-them
   console.error('Pakai: node preview-mode.mjs <single|select|nearest> <theme-dir> [port] [path-paket-store-cli]');
   process.exit(2);
 }
-const pkg = given ?? path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), '@jubelio', 'store-cli');
+// Mencari paket CLI dari perintah jstore di PATH (npm, Bun), lalu folder global Bun dan npm.
+function findCli() {
+  const ok = (p) => fs.existsSync(path.join(p, 'dist', 'jstore.js'));
+  for (const d of (process.env.PATH ?? '').split(path.delimiter)) {
+    try { const p = path.resolve(fs.realpathSync(path.join(d, 'jstore')), '..', '..'); if (ok(p)) return p; } catch { /* tidak ada di folder ini */ }
+  }
+  const bun = path.join(process.env.BUN_INSTALL ?? path.join(os.homedir(), '.bun'), 'install', 'global', 'node_modules', '@jubelio', 'store-cli');
+  if (ok(bun)) return bun;
+  try { return path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), '@jubelio', 'store-cli'); } catch { return bun; }
+}
+const pkg = given ?? findCli();
 const fixture = path.join(pkg, 'dist', 'fixtures', 'site.json');
 if (!fs.existsSync(fixture)) {
   console.error(`Data contoh CLI tidak ditemukan di ${fixture}. Berikan path paket @jubelio/store-cli sebagai argumen keempat.`);
