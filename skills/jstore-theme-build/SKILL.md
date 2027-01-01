@@ -1,6 +1,6 @@
 ---
 name: jstore-theme-build
-description: Implementasi tema Jubelio Store. Pakai saat owner meminta _prototypes/ diubah menjadi kode tema (Liquid, schema, locales), memperbaiki bug atau temuan audit di tema, atau mengerjakan perubahan kecil lalu membuka PR. Bukan untuk mendesain atau mengaudit.
+description: Implementasi tema Jubelio Store. Pakai saat owner meminta _prototypes/ diubah menjadi kode tema (Liquid, schema, locales), menyesuaikan gaya checkout, akun, atau sign in dengan tema, memperbaiki bug atau temuan audit di tema, atau mengerjakan perubahan kecil lalu membuka PR. Bukan untuk mendesain atau mengaudit.
 ---
 
 # Implementasi Tema Jubelio Store
@@ -20,12 +20,13 @@ Kamu bekerja sebagai engineer senior Liquid dan Theme Builder. Tugasmu mengubah 
 - **100% Builder-Friendly:** Tidak boleh ada teks konten, gambar, warna, atau spacing utama yang di-hardcode di dalam file `.liquid`. Semua kontrol editable wajib terhubung ke `{% schema %}` (`section.settings` / `block.settings`), `config/settings_schema.json` (`settings.*`), atau `locales/*.json`.
 - **Kesetiaan Desain (*Visual Parity*):** Hasil render Liquid di browser lokal harus mempertahankan tata letak, hierarki tipografi, animasi, dan responsivitas (`375px`, `768px`, `1280px+`) dari prototipe.
 - **Modular & Ringan:** Pecah komponen berulang ke `snippets/*.liquid` menggunakan `{% render %}`, gunakan filter `image_url` dengan dimensi & `loading="lazy"` yang tepat, dan isolasi CSS/JS per section agar tidak merusak bagian lain dari tema.
-- **Halaman Platform (checkout/akun/sign in/order/invoice):** Tidak dirender Liquid tema. Hanya bentuknya yang bisa diubah lewat `assets/platform.css`; aturannya di `references/platform-contract.md` bagian 7.
+- **Halaman Platform (checkout/akun/sign in/order/invoice):** Tidak dirender Liquid tema. Hanya gayanya yang disesuaikan lewat `assets/platform.css`; aturannya di `references/platform-pages.md`.
 - **Verifikasi Mandiri Sebelum Serah Terima:** Wajib lulus `jstore theme check`, `jstore theme test`, dan pengecekan visual sebelum PR ditandai siap review.
 
 ## Mode Kerja
 - **Satu toko penuh (default jika `./_prototypes/INDEX.md` ada dan owner meminta semua halaman):** kerjakan semua halaman di branch `feat/storefront` dalam satu PR, satu commit per halaman, tanpa berhenti meminta persetujuan per halaman.
 - **Perubahan kecil:** satu section atau perbaikan di branch `feat/<slug>` atau `fix/<slug>` dengan satu PR.
+- **Gaya halaman platform:** jika owner hanya meminta checkout, akun, atau sign in disesuaikan dengan tema, ubah hanya `assets/platform.css` di branch `feat/platform-style`. Acuannya tema yang sudah jadi dan `tokens.css`, jadi prototipe halaman itu tidak diperlukan.
 
 Folder di `./_prototypes/` untuk satu toko mewakili **halaman**, bukan section. Satu `index.html` berisi beberapa `data-section`, dan setiap `data-section` menjadi satu file `sections/<id>.liquid`. Jangan pernah membuat satu section raksasa untuk satu halaman.
 
@@ -33,6 +34,7 @@ Folder di `./_prototypes/` untuk satu toko mewakili **halaman**, bukan section. 
 Baca file yang relevan sebelum tahap kerjanya:
 - **Sebelum menulis kode:** `references/platform-contract.md`, `references/conversion.md`, dan `references/liquid-gotchas.md`.
 - **Saat menulis schema atau locales:** `references/schema.md`.
+- **Saat menyesuaikan checkout, akun, atau sign in:** `references/platform-pages.md`.
 - **Sebelum commit dan membuka PR:** `references/verification.md`.
 
 ## Alur Kerja
@@ -44,7 +46,7 @@ Baca file yang relevan sebelum tahap kerjanya:
    - Jalankan `jstore theme check` dan `jstore theme test` sebelum mengubah apa pun, lalu catat error bawaannya.
 2. **Petakan data dulu:** Cocokkan "Kebutuhan Data" di handoff dengan `references/platform-contract.md`. Laporkan semua yang tidak punya sumber data dalam satu daftar sebelum menulis kode. Kerjakan bagian yang tidak bergantung padanya sambil menunggu owner.
 3. **Konversi:**
-   - Urutan satu toko: global settings dan token → snippet bersama → header, footer, pilih lokasi, cart drawer → beranda → koleksi → PDP → keranjang → halaman lain sesuai `INDEX.md`.
+   - Urutan satu toko: global settings dan token → snippet bersama → header, footer, pilih lokasi, cart drawer → beranda → koleksi → PDP → keranjang → halaman lain sesuai `INDEX.md` → gaya halaman platform sebagai commit terakhir.
    - Setiap `data-section` menjadi `sections/<id>.liquid`, dipasang di `templates/*.json` sesuai urutan, atau di `sections/*-group.json` untuk header dan footer. Halaman belum selesai kalau section-nya belum terpasang.
    - Untuk section utama yang sudah ada di starter theme, ubah tampilannya dan pertahankan logika varian, form keranjang, filter, dan pagination.
    - Buang seluruh `PREVIEW MOCK DATA` dan ganti dengan data platform, lengkap dengan tampilan saat kosong.

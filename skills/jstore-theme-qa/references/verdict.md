@@ -54,6 +54,7 @@ Setiap Blocker wajib punya bukti yang bisa diulang: file dan baris, output CLI, 
 | :--- | :--- | :--- |
 | Mode single / select / nearest | Preview lokal | |
 | Checkout saat stok kurang | Toko asli / DICEK DARI KODE | |
+| Gaya halaman platform | Preview lokal / DICEK DARI KODE | |
 | Promo, voucher, free gift | Toko asli / BELUM DICEK | |
 
 ### Daftar Blocker (Wajib Diperbaiki)

@@ -54,6 +54,13 @@ Semuanya lewat `POST /api/storefront/cart/promotions`:
 - Rating tersedia: `product.rating_average` dan `product.total_reviews`. Bernilai `nil` jika belum ada ulasan. Tampilkan hanya jika desainnya meminta.
 - `product.reviews` hanya berisi **maksimal 12 ulasan terbaru**. Field-nya: `nama`, `tanggal`, `rating`, `teks`, `foto`, `fotos`. Tidak ada varian produk di field ini.
 - Pagination, filter bintang, dan urutan ulasan di seluruh data **belum punya endpoint tema** di kontrak ini. Jangan membuat pagination palsu dari 12 data itu. Jika desain memintanya, cari contohnya di starter theme. Jika tidak ada, catat sebagai blocker owner.
+- **Variant display (swatch)** diatur merchant di dashboard, jadi tema hanya membacanya:
+  - Halaman produk: `option.display_mode` (`color`, `image`, `text`) dari `product.options_with_values`, lalu `value.swatch.color` atau `value.swatch.image`, dan `value.available`.
+  - Kartu produk: `product.display_mode` dan `product.card_variant[]` (`display_label`, `color_hex`, `cover_image_url`).
+  - `value.swatch` bisa kosong. Tampilkan teks nilainya, jangan lingkaran kosong. Jangan menebak warna dari nama seperti "Navy".
+  - Swatch punya garis tepi supaya warna putih terlihat, nama nilai untuk pembaca layar, dan batas jumlah di kartu dengan sisa `+N`.
+  - Contohnya ada di Arunika: `blocks/variant-picker.liquid` dan `snippets/product-card.liquid`.
+- **Menu:** `linklists[section.settings.menu].links`, sampai tiga tingkat lewat `link.links`. Header desktop dan mobile harus menampilkan ketiganya.
 - Filter koleksi: `collection.filters`. `search.filters` selalu kosong.
 - `product.metafields` hanya berisi data rating dan filter `metafield` mengembalikan `null` di versi CLI ini. Konten `custom.*` selalu opsional: sediakan sumber cadangan dari setting section, dan sembunyikan elemennya jika kosong.
 
@@ -65,7 +72,4 @@ Semuanya lewat `POST /api/storefront/cart/promotions`:
 - Pembanding produk tidak punya endpoint khusus. Simpan pilihan di browser dan ambil datanya dari halaman produk.
 
 ## 7. Halaman platform
-Sign in, akun, order, alamat, checkout, dan invoice **tidak** dirender Liquid tema.
-- Bentuknya bisa diubah lewat `<theme-dir>/assets/platform.css`: radius, garis, dan bayangan. Warna dan font berasal dari branding dashboard (`--pp-*`), jadi jangan ditulis ulang.
-- Pertahankan target sentuh minimal 44px, focus ring, dan elemen yang memang bulat.
-- Pastikan selector `.pp-*` benar-benar ada di `monorepo-store-builder/apps/storefront/src/platform-pages/styles.ts` jika repo itu tersedia (hanya dibaca), atau di `dist/jstore.js` milik CLI.
+Checkout, sign in, akun, pesanan, alamat, ulasan, wishlist, dan invoice **tidak** dirender Liquid tema. Hanya gayanya yang bisa disesuaikan, lewat `<theme-dir>/assets/platform.css`. Ikuti `platform-pages.md`.

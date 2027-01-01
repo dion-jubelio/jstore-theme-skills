@@ -35,16 +35,28 @@ Izin lokasi yang ditolak dan lokasi yang tidak ditemukan harus punya pesan yang 
 ### Checkout saat stok kurang
 - Jika `cart.blocking_lines` berisi data, tombol checkout harus nonaktif di Cart Page **dan** Cart Drawer, dengan alasan di dekatnya. Ini aturan owner, jadi pelanggaran = Blocker.
 - Starter theme Arunika 0.7.11 hanya menandai baris produknya dan membiarkan tombol checkout aktif. Jangan menganggapnya benar karena berasal dari starter theme.
-- **Preview lokal tidak bisa memunculkan kondisi ini:** `blocking_lines` tetap kosong walaupun jumlah melebihi stok. Tombol checkout yang aktif di sana bukan bukti lulus atau gagal. Uji di toko asli jika diizinkan. Jika tidak, telusuri kode Liquid dan JS-nya, lalu tulis `DICEK DARI KODE`.
+- **Preview lokal tidak bisa memunculkan kondisi ini:** `blocking_lines` tetap kosong walaupun jumlah melebihi stok. Tombol checkout yang aktif di sana bukan bukti lulus atau gagal. Uji di toko asli jika diizinkan. Jika `content/STATUS.md` ada, toko demonya sudah punya produk yang stoknya kosong di lokasi tertentu, jadi pakai produk itu. Jika tidak bisa, telusuri kode Liquid dan JS-nya, lalu tulis `DICEK DARI KODE`.
 
 ### Promo, voucher, dan free gift
 - Data contoh tidak punya promo, jadi perilakunya hanya bisa diuji di toko asli: `jstore theme dev --path <theme-dir> --no-open` setelah owner mengizinkan.
 - Periksa: promo bisa digabung, voucher ditolak dengan alasan, hadiah bisa dipilih sesuai kuota, baris hadiah tidak punya stepper atau tombol hapus, dan total berasal dari server.
 - Harga produk dan keranjang memakai sen, sedangkan `minimum_spending` memakai rupiah penuh. Angka yang meleset 100 kali = Blocker.
 
+### Swatch dan menu
+- Mode `color`, `image`, dan `text` tampil benar di halaman produk, dan swatch di kartu produk mengikuti variant display. Nilai tanpa warna atau gambar tampil sebagai teks, bukan lingkaran kosong.
+- Warna putih tetap terlihat, nilai yang habis terlihat berbeda, dan lebih dari 5 warna di kartu tidak merusak layout.
+- Menu tiga tingkat bisa dibuka di desktop, mobile, dan dengan keyboard.
+
 ### Ulasan
 - Tema menerima maksimal 12 ulasan terbaru. Pagination, filter, atau urutan yang hanya mengolah 12 data itu tetapi terlihat seperti seluruh ulasan = Blocker.
 - Ulasan, rating, atau stok contoh yang tampil sebagai data asli = Blocker.
+
+### Gaya halaman platform
+Periksa jika `assets/platform.css` berubah, atau di mode satu toko. Jalankan `node <folder-skill>/scripts/platform-preview.mjs <theme-dir>`, lalu buka `http://127.0.0.1:4341` di tiga viewport.
+- Kartu, tombol, dan input di checkout, sign in, dan akun selaras dengan tema. Form di preview memang nonaktif, jadi warna pucatnya bukan temuan.
+- Selector yang tidak dikenal platform, warna atau font tetap, dan overflow = Blocker.
+- Elemen yang disembunyikan atau dipindahkan lewat CSS = Blocker, terutama biaya, total, pesan error, dan metode pembayaran.
+- Modal, drawer, dan pesan error tidak bisa dibuka di preview. Tulis `DICEK DARI KODE`.
 
 ## 3. Audit Keamanan & Isolasi
 - **Anti-XSS:** Pastikan input teks bebas merchant di-escape dengan benar (tidak menyuntikkan input mentah ke `<script>` atau atribut event inline seperti `onclick="..."`). Nilai Liquid di dalam `<script>` wajib memakai `| json`.

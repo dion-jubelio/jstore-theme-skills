@@ -1,6 +1,6 @@
 # jstore-theme-skills
 
-Skill AI agent (Claude Code, Codex, Cursor, Antigravity, dan lainnya) untuk membuat tema Jubelio Store, dari riset sampai audit PR.
+Skill AI agent (Claude Code, Codex, Cursor, Antigravity, dan lainnya) untuk membuat tema Jubelio Store, dari riset, isi toko demo, sampai audit PR.
 
 Sumber tunggal: ubah di repo ini, jangan di folder hasil instalasi.
 
@@ -11,6 +11,7 @@ Sumber tunggal: ubah di repo ini, jangan di folder hasil instalasi.
 | [`jstore-theme-research`](skills/jstore-theme-research/SKILL.md) | Riset & brief | `docs/BRIEF.md`, `docs/REFERENCES.md`, `README.md` tema | Pencarian web dan browser |
 | [`jstore-theme-design`](skills/jstore-theme-design/SKILL.md) | Desain kanvas & handoff | Kanvas multi-halaman, lalu `_prototypes/` | Open Artifacts, atau tipe Design bawaan aplikasi |
 | [`jstore-theme-build`](skills/jstore-theme-build/SKILL.md) | Implementasi Liquid & PR | Kode tema dan PR | CLI `jstore`, Node.js, browser |
+| [`jstore-theme-content`](skills/jstore-theme-content/SKILL.md) | Isi toko demo | `content/`, lalu produk, koleksi, blog, halaman, menu, lokasi, swatch, dan foto di toko staging | Browser dengan login dashboard oleh owner, Node.js, generator gambar atau Gemini |
 | [`jstore-theme-qa`](skills/jstore-theme-qa/SKILL.md) | Audit PR & verdict | PASS, REQUEST CHANGES, atau ESCALATE | CLI `jstore`, Node.js, browser |
 
 ## Pasang
@@ -49,8 +50,10 @@ Jalankan di repo tema. Buka sesi baru untuk setiap tahap. Ini wajib untuk QA, su
 2. **Desain.** Panggil `jstore-theme-design`, misalnya: "Desain semua halaman sesuai brief."
    Revisi di kanvas. Setelah kamu setuju, hasilnya diekspor ke `_prototypes/`.
 3. **Implementasi.** Panggil `jstore-theme-build`, misalnya: "Implementasikan semua halaman di `_prototypes/`."
-   Hasilnya satu PR yang siap diaudit.
-4. **QA.** Panggil `jstore-theme-qa`, misalnya: "Audit PR #12."
+   Hasilnya satu PR yang siap diaudit. Gaya checkout, akun, dan sign in juga disesuaikan di tahap ini.
+4. **Isi toko demo.** Panggil `jstore-theme-content`, misalnya: "Isi toko staging dengan konten demo sesuai brief."
+   Boleh berjalan bersamaan dengan implementasi di sesi lain, asalkan selesai sebelum QA. Hanya untuk toko staging.
+5. **QA.** Panggil `jstore-theme-qa`, misalnya: "Audit PR #12."
    Jika hasilnya REQUEST CHANGES, tempel verdict ke sesi `jstore-theme-build`, lalu audit ulang. Maksimal 2 putaran revisi.
 
 Merge dan publish tema tetap dilakukan owner. Login ke toko asli untuk menguji promo, voucher, atau checkout juga butuh izin owner.
@@ -68,7 +71,7 @@ Tambahkan `--discover` untuk sekaligus memasang skill baru dari repo ini. Perint
 
 Tiap skill ada di `skills/<nama>/`: `SKILL.md` berisi alur dan batasan, `references/` berisi panduan rinci, dan `scripts/` berisi alat bantu.
 
-`scan.mjs` dan `preview-mode.mjs` ada di `jstore-theme-build` dan `jstore-theme-qa` dengan isi yang sama. Jika salah satu diubah, salin ke yang lain.
+`scan.mjs`, `preview-mode.mjs`, dan `platform-preview.mjs` ada di `jstore-theme-build` dan `jstore-theme-qa` dengan isi yang sama. Jika salah satu diubah, salin ke yang lain.
 
 Jika laporan agent memuat **Usulan catatan**, tempelkan ke file yang disebutkan, lalu commit dan push:
 
