@@ -15,14 +15,13 @@ Sumber tunggal: ubah di repo ini, jangan di folder hasil instalasi.
 
 ## Pasang
 
-Repo ini private. Pastikan akun GitHub kamu punya akses dan SSH key sudah terpasang.
+Butuh Node.js dan Git. Tidak perlu akun GitHub.
 
 ```bash
-npx skills add git@github.com:dion-jubelio/jstore-theme-skills.git -g -a claude-code codex antigravity -s '*' -y
+npx skills add dion-jubelio/jstore-theme-skills -g -a claude-code codex antigravity -s '*' -y
 ```
 
-- Windows: tambahkan `--copy` jika symlink ditolak.
-- Beberapa akun GitHub di satu komputer: ganti `github.com` dengan alias host di `~/.ssh/config`.
+Windows: tambahkan `--copy` jika symlink ditolak.
 
 ## Pakai
 
