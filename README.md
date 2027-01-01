@@ -1,6 +1,6 @@
 # jstore-theme-skills
 
-Skill AI agent (Claude Code, Codex, Antigravity) untuk membuat tema Jubelio Store, dari riset sampai audit PR.
+Skill AI agent (Claude Code, Codex, Cursor, Antigravity, dan lainnya) untuk membuat tema Jubelio Store, dari riset sampai audit PR.
 
 Sumber tunggal: ubah di repo ini, jangan di folder hasil instalasi.
 
@@ -18,10 +18,27 @@ Sumber tunggal: ubah di repo ini, jangan di folder hasil instalasi.
 Butuh Node.js dan Git. Tidak perlu akun GitHub.
 
 ```bash
-npx skills add dion-jubelio/jstore-theme-skills -g -a claude-code codex antigravity -s '*' -y
+npx skills add dion-jubelio/jstore-theme-skills
 ```
 
-Windows: tambahkan `--copy` jika symlink ditolak.
+Installer akan menanyakan:
+
+1. **Skill** yang dipasang. Tekan `ctrl+a` untuk memilih semua.
+2. **Agent** tujuan. Dilewati jika hanya satu agent yang terdeteksi.
+3. **Lokasi:** Project (folder ini saja) atau Global (semua proyek).
+4. **Metode:** Symlink (disarankan) atau Copy. Di Windows, pilih Copy jika symlink ditolak.
+
+Urutan pertanyaan bisa sedikit berbeda.
+
+### Tanpa pertanyaan
+
+```bash
+npx skills add dion-jubelio/jstore-theme-skills -g -s '*' -y
+```
+
+- Pilih agent sendiri: tambahkan `-a claude-code codex`, atau `-a '*'` untuk semua agent.
+- Pasang di proyek: ganti `-g` dengan `-p`.
+- Salin file, bukan symlink: tambahkan `--copy`.
 
 ## Pakai
 
@@ -41,11 +58,11 @@ Merge dan publish tema tetap dilakukan owner. Login ke toko asli untuk menguji p
 ## Perbarui
 
 ```bash
-npx skills update -g -y
-npx skills update -g -y --discover   # sekaligus memasang skill baru dari repo ini
+npx skills update -g -y              # instalasi Global
+npx skills update -p -y              # instalasi Project, jalankan di folder proyeknya
 ```
 
-Perintah ini memperbarui semua skill global, bukan hanya dari repo ini.
+Tambahkan `--discover` untuk sekaligus memasang skill baru dari repo ini. Perintah ini memperbarui semua skill di lokasi tersebut, bukan hanya dari repo ini.
 
 ## Ubah skill
 
