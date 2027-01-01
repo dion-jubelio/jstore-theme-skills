@@ -41,6 +41,23 @@ npx skills add dion-jubelio/jstore-theme-skills -g -s '*' -y
 - Pasang di proyek: ganti `-g` dengan `-p`.
 - Salin file, bukan symlink: tambahkan `--copy`.
 
+## Mulai tema baru
+
+Disarankan memakai [jstore-theme-template](https://github.com/dion-jubelio/jstore-theme-template). Isinya sudah mengikuti alur skill ini: aturan agent di `AGENTS.md`, brief kosong di `docs/BRIEF.md`, folder `_prototypes/`, template PR, dan skrip npm.
+
+1. Buka template, klik **Use this template**, lalu clone repo barunya.
+2. Di folder repo, unduh starter theme Arunika dan pastikan validasinya lulus:
+
+   ```bash
+   jstore theme init theme
+   npm run validate
+   ```
+
+3. Isi bagian **0. Konfigurasi Proyek** di `AGENTS.md`. Biarkan `docs/BRIEF.md`, karena tahap riset yang mengisinya.
+4. Commit dan push, lalu mulai dari tahap riset di bawah.
+
+Repo tema yang sudah ada tetap bisa dipakai tanpa template.
+
 ## Pakai
 
 Jalankan di repo tema. Buka sesi baru untuk setiap tahap. Ini wajib untuk QA, supaya agent tidak mengaudit kodenya sendiri.
