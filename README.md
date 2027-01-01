@@ -67,6 +67,20 @@ npx skills update -p -y              # instalasi Project, jalankan di folder pro
 
 Tambahkan `--discover` untuk sekaligus memasang skill baru dari repo ini. Perintah ini memperbarui semua skill di lokasi tersebut, bukan hanya dari repo ini.
 
+### Jika update tidak masuk
+
+`skills update` kadang melaporkan "up to date" padahal versi baru sudah ada di GitHub. Pasang ulang dengan perintah ini:
+
+```bash
+npx skills add dion-jubelio/jstore-theme-skills -g -s '*' -y
+```
+
+- Instalasi Project: ganti `-g` dengan `-p`, lalu jalankan di folder proyeknya.
+- Agent tertentu: tambahkan `-a`, misalnya `-a claude-code codex antigravity`.
+- Perubahan yang dibuat langsung di folder hasil instalasi akan tertimpa.
+
+Setelah itu, buka sesi agent baru supaya versi terbaru terbaca.
+
 ## Ubah skill
 
 Tiap skill ada di `skills/<nama>/`: `SKILL.md` berisi alur dan batasan, `references/` berisi panduan rinci, dan `scripts/` berisi alat bantu.
