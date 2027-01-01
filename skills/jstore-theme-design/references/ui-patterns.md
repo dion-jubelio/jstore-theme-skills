@@ -18,7 +18,7 @@ Gunakan pola berikut sebagai standar arsitektur komponen saat merancang storefro
 - **Batas Kepadatan Info:** Maksimal **3 baris elemen** di bawah foto:
   1. Nama produk (`line-clamp: 2`).
   2. Harga (`Rp 249.000`) + harga coret opsional jika diskon.
-  3. Maksimal 1 elemen tambahan (color swatch ringkas, ATAU rating singkat hanya jika datanya tersedia).
+  3. Maksimal 1 elemen tambahan (color swatch ringkas, ATAU rating singkat jika brief memintanya).
 - **Badge:** Maksimal 1–2 badge kecil di sudut gambar (misal `-20%` atau `Terlaris`) di sudut yang berbeda, jangan menutupi subjek produk.
 
 ## 4. Product Detail Page (PDP)

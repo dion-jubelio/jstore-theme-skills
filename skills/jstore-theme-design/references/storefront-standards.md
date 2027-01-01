@@ -28,7 +28,7 @@ Jubelio Store punya tiga pengaturan order fulfillment. Merchant yang memilih, ja
 | :--- | :--- | :--- | :--- |
 | **No multi origin** | Satu asal pengiriman | Tidak ada. Header tidak boleh menyisakan ruang kosong | Tidak ada |
 | **Select origin** | Pembeli memilih gerai | `[pin] Nama Gerai ▾` | Daftar gerai sesuai aturan di bawah |
-| **Nearest system** | Sistem memilih lokasi terdekat dari alamat pembeli | `[pin] Kirim ke Kecamatan ▾` | Lokasi saya sekarang, alamat tersimpan, cari kecamatan/kota, lalu lokasi pengirim terpilih |
+| **Nearest system** | Sistem memilih lokasi terdekat dari alamat pembeli | `[pin] Dikirim dari <nama lokasi> ▾` | `Gunakan lokasi saya`, `Pilih di peta` (widget peta Jubelio dengan pencarian alamat), lalu lokasi pengirim terpilih |
 
 - Artboard utama memakai mode yang ditulis di brief. Jika tidak ditulis, pakai **Select origin**. Dua mode lainnya cukup ditunjukkan lewat artboard kondisi di bagian 8.
 - Di mode Nearest system, jangan tampilkan tombol untuk memilih gerai.
@@ -124,10 +124,16 @@ Selain desktop dan mobile tiap halaman di bagian 1, buat artboard berikut untuk 
 Kondisi yang sudah terlihat di artboard utama tidak perlu dibuat ulang. Sebutkan di laporan kalau ada yang digabung.
 
 ## 9. Data & Platform
-**Didukung Jubelio Store** (dikonfirmasi owner, 1 Januari 2027): tiga mode fulfillment, stok per lokasi, promo yang bisa digabung, free gift, dan kode voucher.
+Dicek dari kode `@jubelio/store-cli` 1.2.0 dan starter theme Arunika 0.7.11 pada 1 Januari 2027. Nama field-nya ada di skill `jstore-theme-build`, `references/platform-contract.md`.
 
-Dukungan platform belum berarti datanya bisa dibaca langsung dari Liquid. Nama objek Liquid, endpoint, atau filter-nya dicari di tahap implementasi, jadi jangan menebaknya di `handoff.md`.
+**Tersedia untuk tema:** tiga mode fulfillment, daftar gerai beserta jam buka, status ambil di toko, dan koordinat, stok per lokasi, pemblokir checkout saat stok kurang, promo beserta tanda bisa digabung, voucher, free gift, serta rata-rata rating dan jumlah ulasan per produk.
 
-**Belum dipastikan:** rating di kartu produk, dan apakah mode Nearest system pindah ke lokasi berikutnya saat lokasi terdekat kehabisan stok. Jangan menulis janji seperti "dikirim dari lokasi berikutnya" sebelum owner mengonfirmasinya.
+**Belum tersedia atau belum ditemukan. Tandai saat review:**
+- **Pagination, filter, dan urutan ulasan.** Tema hanya menerima maksimal 12 ulasan terbaru, tanpa data varian. Bagian 5 tetap menjadi arah desain owner, tetapi sebutkan bahwa bagian ini butuh endpoint baru.
+- **Kolom pencarian kecamatan dan alamat tersimpan** di mode Nearest system. Yang tersedia adalah lokasi perangkat dan widget peta Jubelio. Tampilan di dalam widget tidak bisa diubah tema, jadi gambar sebagai area peta saja.
+- **Konten metafield `custom.*`.** Anggap opsional dan siapkan tampilan saat kosong.
 
-Jangan tampilkan rating rata-rata atau jumlah ulasan di kartu produk, kecuali brief menyatakan datanya tersedia. Daftar ulasan memakai pagination, jadi angka itu tidak bisa dihitung dari sana.
+**Batasan isi:**
+- Mode Nearest system memakai satu lokasi dan tidak terlihat pindah otomatis saat stok habis. Jangan menulis "dikirim dari lokasi berikutnya".
+- Isi pasal Syarat & Ketentuan berasal dari dashboard. Desain kerangka halamannya supaya tetap rapi untuk isi sepanjang apa pun.
+- Rating di kartu produk boleh dipakai jika brief memintanya. Di daftar ulasan PDP, ikuti bagian 5.

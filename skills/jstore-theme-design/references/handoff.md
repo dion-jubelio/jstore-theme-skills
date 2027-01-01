@@ -72,7 +72,7 @@ Aturan pemisahan:
 - **Wajib CSS Variables:** Deklarasikan semua warna, font, border-radius, dan spacing utama sebagai CSS custom properties di root section (contoh: `--bg-color`, `--text-color`, `--pad-top`, `--pad-bottom`) agar mudah disambungkan ke color picker dan range slider di `{% schema %}`.
 - **Isolasi Class & Tanpa Reset Global:** Gunakan prefix unik per section (misalnya `.hero-ed__title`, `.hero-ed__cta`) dan bungkus seluruh aturan CSS di bawah scope `[data-section="<id>"]`. **Dilarang** menaruh CSS reset global (`*`, `html`, `body`, `h1`, `p` tanpa prefix) agar tidak merusak CSS bawaan starter theme (Arunika/Serambi/Laras).
 - **Pemisahan JS Preview:** Beri komentar pembatas yang jelas antara data/state tiruan khusus preview (misal `/* PREVIEW MOCK DATA */`) dan logika interaksi UI (tab, slider, accordion, drawer).
-- **Lightbox:** Gunakan PhotoSwipe v5 (MIT) sesuai brief, cadangan GLightbox (MIT). Di prototipe boleh dimuat dari CDN; catat versi dan lisensinya di `handoff.md` supaya dipindah ke `assets/` saat implementasi.
+- **Lightbox:** Gunakan PhotoSwipe v5 (MIT) sesuai brief, cadangan GLightbox (MIT). Di prototipe boleh dimuat dari CDN; catat versi dan lisensinya di `handoff.md`, karena saat implementasi library wajib dipindah ke `assets/`.
 - **Breakpoints Standar:** Pastikan layout bersih pada lebar `375px` (mobile), `768px` (tablet), dan `1280px+` (desktop) tanpa horizontal overflow.
 - **Fallback & Overflow:** Terapkan `aspect-ratio` dan `object-fit: cover` pada gambar, serta `line-clamp` pada judul kartu produk agar tata letak tidak pecah saat diisi data katalog asli.
 
@@ -109,11 +109,11 @@ Sertakan file `handoff.md` singkat dengan format berikut. Untuk halaman penuh, t
 ## Kebutuhan Data
 | Elemen | Data yang dibutuhkan | Sumber di Jubelio Store | Jika tidak tersedia |
 | :--- | :--- | :--- | :--- |
-| Mode fulfillment | No multi origin / Select origin / Nearest system | didukung platform, cara baca dicari saat implementasi | perlakukan sebagai No multi origin |
-| Stok per lokasi | stok per varian per gerai | didukung platform, cara baca dicari saat implementasi | sembunyikan peringatan lokasi, pakai stok total |
-| Daftar ulasan | `customer_name`, `rating`, `created_at`, `variations`, `descriptions`, `attachments` | API ulasan, pagination | sembunyikan section |
+| Mode fulfillment | No multi origin / Select origin / Nearest system | tersedia | perlakukan sebagai No multi origin |
+| Stok per lokasi | stok per varian per gerai | tersedia | sembunyikan peringatan lokasi, pakai stok total |
+| Daftar ulasan | `customer_name`, `rating`, `created_at`, `variations`, `descriptions`, `attachments` | hanya 12 terbaru tanpa varian; pagination, filter, dan urutan butuh endpoint baru | tampilkan 12 terbaru tanpa kontrol pagination |
 
-Isi sumber hanya jika sudah dikonfirmasi owner atau terlihat di starter theme. Selain itu tulis `belum dipastikan`.
+Isi kolom sumber berdasarkan `storefront-standards.md` bagian 9. Selain itu tulis `belum dipastikan`.
 
 ## Catatan Interaksi, i18n & Edge Case
 - **Interaksi:** Perilaku hover, slider/carousel, sticky element, atau drawer.
